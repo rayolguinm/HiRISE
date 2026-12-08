@@ -1436,6 +1436,7 @@ body{font-family:'Figtree','Helvetica Neue',Helvetica,Arial,sans-serif;font-weig
 .pd.phone .pd-bar{grid-template-columns:18px 84px 1fr 30px;gap:6px;font-size:11.5px;padding:5px 2px}
 .pd.phone .pd-note{font-size:11px}.pd.phone .pd-refs{font-size:10px}
 .pd.phone .pd-metric .pd-seg{flex-wrap:wrap;border-radius:14px}
+.page > footer{flex-wrap:wrap}.footer-legal{flex-basis:100%;width:100%;font-size:.62rem;color:#888;line-height:1.55;margin-top:.6rem;padding-top:.6rem;border-top:1px solid #eee}
 </style>
 </head>
 <body>
@@ -1784,7 +1785,7 @@ body{font-family:'Figtree','Helvetica Neue',Helvetica,Arial,sans-serif;font-weig
 
 <div class="pd-panel"><div class="pd-ph"><span class="pd-pt">Output ranking</span><span class="pd-pm" id="pdRankMeta"></span></div>
 <div class="pd-bars" id="pdRank"></div>
-<div class="pd-note">DTMs credited to each producer in view, highest first.</div></div>
+<div class="pd-note">DTMs credited to each producer in view, highest first. Counts public releases only: R@y delivered 60, and 20 are awaiting public release.</div></div>
 </div>
 
 <div class="pd-panel"><div class="pd-ph"><span class="pd-pt">Quality, DTM by DTM</span><span class="pd-pm">lower is better</span></div>
@@ -1903,6 +1904,8 @@ body{font-family:'Figtree','Helvetica Neue',Helvetica,Arial,sans-serif;font-weig
       const b = H('b', '', t); const num = H('span', 'pd-num', b, big); if (of) H('small', '', b, of);
       H('span', 'pd-kl', t, label); H('p', '', t, sub); return num;
     };
+    const del = tile('60', 'DTMs delivered', 'Total delivered', '40 public so far and compared below; 20 awaiting public release', true);
+    countUp(del, 60, 0, '');
     [0, 1].forEach(mi => {
       const m = MET[mi], board = qualityBoard(rows, m.i), mine = board.find(o => o.p === ME);
       const all = rows.map(r => r[m.i]).filter(v => v != null);
@@ -1914,8 +1917,6 @@ body{font-family:'Figtree','Helvetica Neue',Helvetica,Arial,sans-serif;font-weig
     const k = cnt.findIndex(o => o.p === ME), myN = k >= 0 ? cnt[k].n : 0;
     if (k >= 0) tile(ord(k + 1), 'of ' + cnt.length, 'DTM output', `${myN} of ${rows.length.toLocaleString('en-US')} DTMs in view (${Math.round(myN / rows.length * 100)}%)`, k < 3);
     else tile('0', '', 'DTM output', 'None of my DTMs fall in this view', false);
-    const num = tile(String(myN), 'public', 'My DTMs in view', '60 delivered in total; 40 public so far', false);
-    countUp(num, myN, 0, '');
   }
 
   /* ---------- cumulative output line ---------- */
@@ -2247,6 +2248,7 @@ body{font-family:'Figtree','Helvetica Neue',Helvetica,Arial,sans-serif;font-weig
   <footer>
     <div class="footer-l">HiRISE Operations Center · Lunar and Planetary Laboratory · University of Arizona · NASA/JPL-Caltech/UArizona</div>
     <div class="footer-r">Author: Raymundo &quot;R@y&quot; Olguin · All products tied to MOLA elevations · SOCET SET NGATE · 1m–2m post spacing</div>
+    <div class="footer-legal">Personal portfolio by Raymundo &ldquo;R@y&rdquo; Olguin. Not an official NASA, JPL or University of Arizona site, and not endorsed by them; it uses publicly released data. HiRISE images and DTMs: NASA/JPL-Caltech/UArizona. Mars basemap: MOLA&ndash;HRSC blended DEM, 200 m/pixel (Fergason, Hare &amp; Laura, 2018, USGS Astrogeology; MOLA: NASA/GSFC; HRSC: ESA/DLR/FU Berlin), served by NASA Mars Trek.</div>
   </footer>
 
 </div><!-- /page -->
@@ -2560,7 +2562,7 @@ function buildStats() {
         <div class="mars-map-head">
           <div>
             <div class="mars-map-kicker">Mars MOLA / HRSC Global Topography · 40 HiRISE DTM Projects</div>
-            <div class="mars-map-source">NASA Mars Trek / USGS Astrogeology · MGS MOLA + Mars Express HRSC color hillshade · 200 m/pixel · Simple Cylindrical · Planetocentric latitude · Positive-East longitude · source domain −180° to +180°</div>
+            <div class="mars-map-source">NASA Mars Trek / USGS Astrogeology · MGS MOLA + Mars Express HRSC color hillshade · 200 m/pixel · Simple Cylindrical · Planetocentric latitude · Positive-East longitude · source domain −180° to +180° · Basemap: Fergason, Hare &amp; Laura (2018), USGS Astrogeology; MOLA: NASA/GSFC; HRSC: ESA/DLR/FU Berlin</div>
           </div>
           <div class="mars-map-head-right">180°E SEAM · 0°/360°E CENTER<br>90°N → 90°S</div>
         </div>
